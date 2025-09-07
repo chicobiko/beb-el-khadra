@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BanaMoto - تطبيق السائق</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a69bd;
+            --secondary: #1e3799;
+            --accent: #e74c3c;
+            --light: #f5f6fa;
+            --dark: #2f3640;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --gradient-start: #6a11cb;
+            --gradient-end: #2575fc;
+            --card-bg: #ffffff;
+            --text-primary: #2d3436;
+            --text-secondary: #636e72;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: none;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+            color: white;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .app-title {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-top: 5px;
+        }
+        
+        .content {
+            padding: 25px 20px;
+        }
+        
+        .trip-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-item {
+            text-align: center;
+        }
+        
+        .info-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+        
+        .info-value {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--gradient-start);
+        }
+        
+        .button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 12px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .start-btn {
+            background: linear-gradient(to right, #00b894, #00a382);
+        }
+        
+        .start-btn:hover {
+            background: linear-gradient(to right, #00a382, #009772);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .start-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .stop-btn {
+            background: linear-gradient(to right, #ff6b6b, #ee5253);
+        }
+        
+        .stop-btn:hover {
+            background: linear-gradient(to right, #ee5253, #dd2c00);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .close-btn {
+            background: linear-gradient(to right, #6c5ce7, #5c4fc9);
+        }
+        
+        .close-btn:hover {
+            background: linear-gradient(to right, #5c4fc9, #4b3ca9);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 15px;
+            font-size: 13px;
+            border-top: 1px solid #eee;
+        }
+        
+        .driver-info {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .driver-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(to right, #ff7e5f, #feb47b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-left: 15px;
+            border: 3px solid white;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .driver-details {
+            text-align: right;
+            flex: 1;
+        }
+        
+        .driver-name {
+            font-weight: bold;
+            color: var(--text-primary);
+            font-size: 18px;
+        }
+        
+        .driver-rating {
+            color: #ff9500;
+            margin-top: 5px;
+            font-size: 15px;
+        }
+        
+        .vehicle-info {
+            display: flex;
+            align-items: center;
+            margin-top: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+        
+        .permission-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .permission-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 340px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+        
+        .permission-icon {
+            font-size: 52px;
+            color: var(--gradient-start);
+            margin-bottom: 20px;
+        }
+        
+        .permission-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+        
+        .permission-text {
+            margin-bottom: 25px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .permission-btn {
+            background: linear-gradient(to right, #00b894, #00a382);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .permission-btn:hover {
+            background: linear-gradient(to right, #00a382, #009772);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .trip-status {
+            background: linear-gradient(to right, #e6f7ff, #ccefff);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            color: var(--text-primary);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--gradient-start);
+        }
+        
+        /* BIG PRICE DISPLAY */
+        .big-price-display {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            color: white;
+        }
+        
+        .big-price-amount {
+            font-size: 84px;
+            font-weight: bold;
+            color: #2ecc71;
+            margin: 25px 0;
+            text-shadow: 0 0 20px rgba(46, 204, 113, 0.7);
+        }
+        
+        .big-price-label {
+            font-size: 26px;
+            margin-bottom: 35px;
+            color: white;
+        }
+        
+        .close-instruction {
+            font-size: 18px;
+            margin-top: 35px;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+        
+        .price-summary {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: right;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .price-summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.3);
+        }
+        
+        .price-summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .price-highlight {
+            font-weight: bold;
+            color: #ffdd59;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .button-group .button {
+            margin: 0;
+            flex: 1;
+        }
+        
+        .price-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+        
+        .price-detail-label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .price-detail-value {
+            font-weight: bold;
+            color: #ffdd59;
+        }
+        
+        .currency {
+            color: var(--gradient-start);
+            font-weight: bold;
+        }
+        
+        /* Animation for status updates */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .trip-status.active {
+            animation: pulse 2s infinite;
+        }
+        
+        .connection-status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            background: #bdc3c7;
+            color: white;
+        }
+        
+        /* Name Change Button */
+        .name-change-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            z-index: 100;
+        }
+        
+        .name-change-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- نافذة طلب الإذن -->
+    <div id="permissionModal" class="permission-modal">
+        <div class="permission-content">
+            <div class="permission-icon">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="permission-title">تفعيل خدمة الموقع</div>
+            <div class="permission-text">
+                يتطلب التطبيق تفعيل خدمة تحديد الموقع (GPS) لحساب المسافة. يرجى منح الإذن عند ظهور طلب النظام.
+            </div>
+            <button id="permissionBtn" class="permission-btn">موافق</button>
+        </div>
+    </div>
+
+    <!-- BIG PRICE DISPLAY -->
+    <div id="bigPriceDisplay" class="big-price-display hidden">
+        <div class="big-price-label">إجمالي المبلغ</div>
+        <div class="big-price-amount"><span id="bigPriceAmount">0.00</span> د.ت</div>
+        
+        <!-- UPDATED PRICE DISPLAY AS REQUESTED -->
+        <div class="price-summary">
+            <div class="price-detail">
+                <span class="price-detail-label">سعر الكيلومتر (<span id="big-distance-value">0.0</span> كم)</span>
+                <span class="price-detail-value">د.ت <span id="big-distance-cost">0.70</span></span>
+            </div>
+            <div class="price-detail">
+                <span class="price-detail-label">سعر الدقيقة (<span id="big-duration-value">0</span> د)</span>
+                <span class="price-detail-value">د.ت <span id="big-duration-cost">0.60</span></span>
+            </div>
+        </div>
+        
+        <div class="close-instruction">اضغط على زر الإغلاق للعودة</div>
+        
+        <div class="button-group">
+            <button id="closeAppBtn" class="button close-btn">
+                <i class="fas fa-times"></i> إغلاق التطبيق
+            </button>
+        </div>
+    </div>
+
+    <!-- حالة الاتصال -->
+    <div class="connection-status" id="connectionStatus">
+        <i class="fas fa-wifi"></i>
+        <span>جاري الاتصال بقاعدة البيانات...</span>
+    </div>
+
+    <!-- Name Change Button -->
+    <button id="nameChangeBtn" class="name-change-btn" title="تغيير اسم السائق">
+        <i class="fas fa-user-edit"></i>
+    </button>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">BM</div>
+                <div class="logo-text">BanaMoto</div>
+            </div>
+            <div class="app-title">تطبيق السائق - خدمة التوصيل بالدراجات النارية</div>
+        </div>
+        
+        <div class="content">
+            <div id="tripStatus" class="trip-status">
+                <i class="fas fa-clock"></i> جاهز لبدء الرحلة
+            </div>
+            
+            <div class="trip-info">
+                <div class="info-item">
+                    <div class="info-label">المسافة</div>
+                    <div class="info-value"><span id="distance">0.0</span> كم</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">المدة</div>
+                    <div class="info-value"><span id="duration">00:00</span></div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">التكلفة</div>
+                    <div class="info-value"><span class="currency">د.ت</span> <span id="price">0.00</span></div>
+                </div>
+            </div>
+            
+            <button id="startBtn" class="button start-btn">
+                <i class="fas fa-play"></i> بدء الرحلة
+            </button>
+            
+            <button id="stopBtn" class="button stop-btn">
+                <i class="fas fa-stop"></i> إنهاء الرحلة
+            </button>
+            
+            <div id="driverInfo" class="driver-info">
+                <div id="driverAvatar" class="driver-avatar">ف</div>
+                <div class="driver-details">
+                    <div id="driverName" class="driver-name">Farhat Douz</div>
+                    <div id="driverRating" class="driver-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        4.7
+                    </div>
+                    <div id="vehicleInfo" class="vehicle-info">
+                        <i class="fas fa-motorcycle"></i> Honda - 150cc
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 BanaMoto - تونس - جميع الحقوق محفوظة</p>
+        </div>
+    </div>
+
+    <!-- Firebase App (the core Firebase SDK) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <!-- Firebase Database -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    
+    <script>
+        // تهيئة Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyDCOLhw0zzNJpmQqKSE8k4aIm-FHJPo2-I",
+            authDomain: "beb-el-khadra.firebaseapp.com",
+            databaseURL: "https://beb-el-khadra-default-rtdb.firebaseio.com",
+            projectId: "beb-el-khadra",
+            storageBucket: "beb-el-khadra.firebasestorage.app",
+            messagingSenderId: "965904641582",
+            appId: "1:965904641582:web:2654c8a36a40cd872d39bf"
+        };
+        
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        
+        // المتغيرات الأساسية
+        let watchId = null;
+        let tripActive = false;
+        let totalDistance = 0;
+        let lastPosition = null;
+        let seconds = 0;
+        let timerInterval = null;
+        let driverId = "driver_" + Math.floor(Math.random() * 1000); // معرف فريد للسائق
+        
+        // أسعار الرحلة (بالدينار التونسي) - UPDATED PRICING
+        const basePrice = 1.50;    // سعر البدء
+        const pricePerKm = 0.70;   // سعر الكيلومتر (0.70 DT)
+        const pricePerMinute = 0.60; // سعر الدقيقة (0.60 DT)
+        
+        // عناصر واجهة المستخدم
+        const startBtn = document.getElementById("startBtn");
+        const stopBtn = document.getElementById("stopBtn");
+        const closeAppBtn = document.getElementById("closeAppBtn");
+        const distanceEl = document.getElementById("distance");
+        const durationEl = document.getElementById("duration");
+        const priceEl = document.getElementById("price");
+        const permissionModal = document.getElementById("permissionModal");
+        const permissionBtn = document.getElementById("permissionBtn");
+        const tripStatus = document.getElementById("tripStatus");
+        const bigPriceDisplay = document.getElementById("bigPriceDisplay");
+        const bigPriceAmount = document.getElementById("bigPriceAmount");
+        const bigDistanceValue = document.getElementById("big-distance-value");
+        const bigDurationValue = document.getElementById("big-duration-value");
+        const connectionStatus = document.getElementById("connectionStatus");
+        const driverNameEl = document.getElementById("driverName");
+        const driverAvatarEl = document.getElementById("driverAvatar");
+        const nameChangeBtn = document.getElementById("nameChangeBtn");
+
+        // تحديث حالة الاتصال
+        function updateConnectionStatus(connected) {
+            if (connected) {
+                connectionStatus.innerHTML = '<i class="fas fa-wifi"></i> <span>متصل بقاعدة البيانات</span>';
+                connectionStatus.style.background = '#2ecc71';
+            } else {
+                connectionStatus.innerHTML = '<i class="fas fa-wifi"></i> <span>غير متصل - جاري إعادة الاتصال...</span>';
+                connectionStatus.style.background = '#e74c3c';
+            }
+        }
+
+        // تحديث حالة الرحلة
+        function updateTripStatus(message, icon) {
+            tripStatus.innerHTML = `<i class="fas fa-${icon}"></i> ${message}`;
+            
+            // Add animation for active trips
+            if (message.includes("جاري تتبع")) {
+                tripStatus.classList.add("active");
+            } else {
+                tripStatus.classList.remove("active");
+            }
+        }
+        
+        // تغيير اسم السائق
+        function changeDriverName() {
+            const currentName = driverNameEl.textContent;
+            const newName = prompt("أدخل اسم السائق الجديد:", currentName);
+            
+            if (newName && newName.trim() !== "") {
+                driverNameEl.textContent = newName;
+                
+                // تحديث الحرف الأول في الصورة الرمزية
+                const firstChar = newName.charAt(0);
+                driverAvatarEl.textContent = firstChar;
+                
+                // حفظ الاسم في localStorage
+                localStorage.setItem('driverName', newName);
+                
+                // تحديث Firebase بالاسم الجديد
+                if (lastPosition) {
+                    const priceData = updatePrice();
+                    updateDriverInFirebase(tripActive, tripActive ? "riding" : "available", lastPosition, totalDistance, priceData.total);
+                }
+            }
+        }
+        
+        // إخفاء نافذة طلب الإذن
+        permissionBtn.addEventListener("click", function() {
+            permissionModal.style.display = "none";
+            checkLocationPermission();
+        });
+        
+        // التحقق من إذن الموقع
+        function checkLocationPermission() {
+            if (!navigator.geolocation) {
+                alert("متصفحك لا يدعم خدمة تحديد الموقع");
+                return;
+            }
+            
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    // الإذن مُمنح
+                    updateTripStatus("جاهز لبدء الرحلة", "check-circle");
+                },
+                function(error) {
+                    // الإذن مرفوض
+                    let errorMessage = "";
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage = "تم رفض إذن الوصول إلى الموقع. يرجى تفعيله من إعدادات المتصفح.";
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage = "معلومات الموقع غير متاحة.";
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage = "انتهت مهلة طلب الموقع.";
+                            break;
+                        default:
+                            errorMessage = "حدث خطأ غير معروف.";
+                    }
+                    
+                    updateTripStatus("يتطلب تفعيل GPS", "exclamation-circle");
+                    permissionModal.style.display = "flex";
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+            );
+        }
+        
+        // تنسيق الوقت
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // حساب المسافة بين نقطتين (هافرسين)
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const R = 6371; // نصف قطر الأرض بالكيلومترات
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLon = (lon2 - lon1) * Math.PI / 180;
+            const a = 
+                Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+                Math.sin(dLon/2) * Math.sin(dLon/2); 
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); 
+            return R * c;
+        }
+        
+        // تحديث السعر
+        function updatePrice() {
+            const minutes = seconds / 60;
+            const distanceCost = totalDistance * pricePerKm;
+            const timeCost = minutes * pricePerMinute;
+            const total = basePrice + distanceCost + timeCost;
+            
+            // تحديث جميع عناصر السعر
+            priceEl.textContent = total.toFixed(2);
+            
+            return {total, distanceCost, timeCost, minutes};
+        }
+        
+        // تحديث بيانات السائق في Firebase
+        function updateDriverInFirebase(active, status, location, distance, earnings) {
+            const driverData = {
+                active: active,
+                status: status,
+                location: location,
+                distance: distance,
+                earnings: earnings,
+                name: driverNameEl.textContent,
+                lastUpdate: new Date().toISOString()
+            };
+            
+            database.ref('drivers/' + driverId).set(driverData)
+                .then(() => {
+                    console.log("Driver data updated successfully");
+                    updateConnectionStatus(true);
+                })
+                .catch((error) => {
+                    console.error("Error updating driver data:", error);
+                    updateConnectionStatus(false);
+                });
+        }
+        
+        // تحديث بيانات الرحلة في Firebase
+        function updateTripInFirebase(active, distance, duration, price) {
+            const tripData = {
+                active: active,
+                distance: distance,
+                duration: duration,
+                price: price,
+                driverId: driverId,
+                driverName: driverNameEl.textContent,
+                lastUpdate: new Date().toISOString()
+            };
+            
+            database.ref('trips/' + driverId).set(tripData)
+                .then(() => {
+                    console.log("Trip data updated successfully");
+                })
+                .catch((error) => {
+                    console.error("Error updating trip data:", error);
+                });
+        }
+        
+        // عرض السعر الكبير
+        function showBigPrice(priceData) {
+            const {total, minutes} = priceData;
+            
+            // عرض السعر الكبير
+            bigPriceAmount.textContent = total.toFixed(2);
+            bigDistanceValue.textContent = totalDistance.toFixed(1);
+            bigDurationValue.textContent = Math.floor(minutes);
+            
+            bigPriceDisplay.classList.remove("hidden");
+        }
+        
+        // إغلاق التطبيق
+        function closeApp() {
+            bigPriceDisplay.classList.add("hidden");
+            resetApp();
+        }
+        
+        // إعادة تعيين التطبيق
+        function resetApp() {
+            // إيقاف تتبع الموقع
+            if (watchId) navigator.geolocation.clearWatch(watchId);
+            
+            // إيقاف العداد
+            if (timerInterval) clearInterval(timerInterval);
+            
+            // تحديث Firebase بأن السائق غير نشط
+            updateDriverInFirebase(false, "offline", null, 0, 0);
+            updateTripInFirebase(false, 0, 0, 0);
+            
+            // إعادة تعيين المتغيرات
+            tripActive = false;
+            totalDistance = 0;
+            seconds = 0;
+            lastPosition = null;
+            
+            // إعادة تعيين واجهة المستخدم
+            distanceEl.textContent = "0.0";
+            durationEl.textContent = "00:00";
+            priceEl.textContent = "0.00";
+            updateTripStatus("جاهز لبدء الرحلة", "check-circle");
+            
+            // إعادة تفعيل زر البدء
+            startBtn.disabled = false;
+        }
+        
+        // بدء الرحلة
+        startBtn.addEventListener("click", function() {
+            if (tripActive) return;
+            
+            if (navigator.geolocation) {
+                // بدء تتبع الموقع
+                watchId = navigator.geolocation.watchPosition(
+                    function(position) {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        
+                        const currentPosition = { lat, lng };
+                        
+                        if (!tripActive) {
+                            // أول مرة نبدأ الرحلة
+                            tripActive = true;
+                            lastPosition = currentPosition;
+                            startBtn.disabled = true;
+                            updateTripStatus("جاري تتبع الرحلة...", "map-marker-alt");
+                            
+                            // تحديث Firebase بأن السائق نشط
+                            updateDriverInFirebase(true, "riding", currentPosition, 0, 0);
+                            updateTripInFirebase(true, 0, 0, 0);
+                            
+                            // بدء عداد الوقت
+                            seconds = 0;
+                            timerInterval = setInterval(function() {
+                                seconds++;
+                                durationEl.textContent = formatTime(seconds);
+                                const priceData = updatePrice();
+                                
+                                // تحديث Firebase ببيانات الرحلة
+                                updateTripInFirebase(true, totalDistance, seconds, priceData.total);
+                                updateDriverInFirebase(true, "riding", currentPosition, totalDistance, priceData.total);
+                            }, 1000);
+                        } else {
+                            // حساب المسافة المقطوعة منذ آخر تحديث
+                            if (lastPosition) {
+                                const distance = calculateDistance(
+                                    lastPosition.lat, lastPosition.lng,
+                                    lat, lng
+                                );
+                                
+                                // إضافة المسافة إلى المجموع
+                                totalDistance += distance;
+                                distanceEl.textContent = totalDistance.toFixed(1);
+                                const priceData = updatePrice();
+                                
+                                // تحديث Firebase ببيانات الرحلة
+                                updateTripInFirebase(true, totalDistance, seconds, priceData.total);
+                                updateDriverInFirebase(true, "riding", currentPosition, totalDistance, priceData.total);
+                            }
+                            
+                            // تحديث آخر موقع
+                            lastPosition = currentPosition;
+                        }
+                    },
+                    function(error) {
+                        permissionModal.style.display = "flex";
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 0
+                    }
+                );
+            } else {
+                alert("متصفحك لا يدعم خدمة تحديد الموقع");
+            }
+        });
+        
+        // إنهاء الرحلة
+        stopBtn.addEventListener("click", function() {
+            if (!tripActive) return;
+            
+            // إيقاف تتبع الموقع
+            if (watchId) navigator.geolocation.clearWatch(watchId);
+            
+            // إيقاف العداد
+            if (timerInterval) clearInterval(timerInterval);
+            
+            // حساب السعر النهائي
+            const priceData = updatePrice();
+            
+            // تحديث Firebase بأن الرحلة انتهت
+            updateTripInFirebase(false, totalDistance, seconds, priceData.total);
+            updateDriverInFirebase(true, "available", lastPosition, totalDistance, priceData.total);
+            
+            // إظهار السعر الكبير
+            showBigPrice(priceData);
+        });
+        
+        // إغلاق التطبيق
+        closeAppBtn.addEventListener("click", closeApp);
+        
+        // تغيير اسم السائق
+        nameChangeBtn.addEventListener("click", changeDriverName);
+        
+        // التحقق من إذن الموقع عند تحميل الصفحة
+        window.onload = function() {
+            checkLocationPermission();
+            
+            // تحميل اسم السائق من localStorage إذا كان موجوداً
+            const savedName = localStorage.getItem('driverName');
+            if (savedName) {
+                driverNameEl.textContent = savedName;
+                driverAvatarEl.textContent = savedName.charAt(0);
+            }
+            
+            // تحديث Firebase بأن السائق متاح ولكن غير نشط
+            updateDriverInFirebase(false, "offline", null, 0, 0);
+            
+            // التحقق من اتصال Firebase
+            const connectedRef = database.ref(".info/connected");
+            connectedRef.on("value", function(snap) {
+                updateConnectionStatus(snap.val() === true);
+            });
+        };
+    </script>
+</body>
+</html>
